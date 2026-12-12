@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, User, LayoutDashboard, ShieldCheck } from 'lucide-react';
 import { useT } from '../i18n';
 import { CITIES, actions } from '../store';
@@ -8,7 +8,13 @@ import { Logo, useTitle } from '../components/ui';
 export default function Auth() {
   const { t } = useT();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [mode, setMode] = useState('in');
+  // Shareable demo links: /connexion?demo=client or /connexion?demo=staff
+  useEffect(() => {
+    const role = params.get('demo');
+    if (role === 'client' || role === 'staff') { actions.demo(role); navigate(role === 'staff' ? '/back-office' : '/compte', { replace: true }); }
+  }, [params, navigate]);
   const [f, setF] = useState({ name: '', email: '', city: 'Tunis', password: '' });
   const [error, setError] = useState('');
   useTitle(mode === 'in' ? t('auth.in') : t('auth.up'));

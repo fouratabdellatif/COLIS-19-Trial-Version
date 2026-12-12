@@ -41,9 +41,9 @@ function HeroVisual() {
           <g transform="translate(276 14)"><path d="M14 0C6 0 0 6 0 14c0 10 14 24 14 24s14-14 14-24C28 6 22 0 14 0z" fill="#f0a672" /><circle cx="14" cy="14" r="5" fill="#82171f" /></g>
           <text x="22" y="190" fill="rgba(255,255,255,.7)" fontSize="12" fontFamily="Inter">Tunis</text>
           <text x="262" y="72" fill="rgba(255,255,255,.7)" fontSize="12" fontFamily="Inter">Sousse</text>
-          <g transform="translate(140 58)" className="animate-floaty motion-reduce:animate-none">
+          <g transform="translate(140 58)"><g className="animate-floaty motion-reduce:animate-none">
             <rect width="44" height="40" rx="8" fill="#fff" /><path d="M22 6v28M8 14h28" stroke="#f0a672" strokeWidth="3" /><rect x="0" y="0" width="44" height="40" rx="8" fill="none" stroke="#1c2237" strokeOpacity=".08" />
-          </g>
+          </g></g>
         </svg>
         <div className="mt-4 rounded-2xl bg-white p-4">
           <div className="flex items-center gap-3">
@@ -57,7 +57,7 @@ function HeroVisual() {
           <div className="mt-4 flex gap-1">{[1, 1, 1, 1, 0].map((on, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${on ? 'bg-brand-600' : 'bg-ink-100'}`} />)}</div>
         </div>
       </div>
-      <div className="absolute -left-6 bottom-28 hidden rounded-2xl bg-white px-4 py-3 shadow-soft sm:block">
+      <div className="absolute -right-4 -top-5 hidden rounded-2xl bg-white px-4 py-3 shadow-soft sm:block">
         <p className="text-xs text-ink-500">+12 pts</p><p className="font-display text-lg font-bold text-brand-600">248 pts</p>
       </div>
     </div>

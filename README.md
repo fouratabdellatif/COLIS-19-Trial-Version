@@ -11,7 +11,7 @@ Parcel delivery web app for Tunisia: send a parcel with an instant price, track 
 - **Back office**: KPIs (parcels, in transit, delivered, revenue, average rating), search and status filters, move a parcel to its next step, shipments by origin city.
 - **French and English**, mobile first, accessible forms and keyboard focus.
 
-This version is a front-end demo: data is kept in the visitor's browser (`localStorage`), nothing is sent to a server. "Try the customer space" and "Try the back office" on the sign-in page open both roles without an account; "Reset the demo" in the back office restores the sample data.
+This version is a front-end demo: data is kept in the visitor's browser (`localStorage`), nothing is sent to a server. "Try the customer space" and "Try the back office" on the sign-in page (or the links `/connexion?demo=client` and `/connexion?demo=staff`) open both roles without an account; "Reset the demo" in the back office restores the sample data.
 
 ## Stack
 React 18, React Router 6, Tailwind CSS 3, Vite, lucide icons. Hosted on Netlify.
