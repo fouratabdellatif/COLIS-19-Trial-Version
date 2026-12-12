@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-peach-400 ring-offset-2; }
+}
+@layer components {
+  /* one column by default, so no grid grows wider than a phone screen */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-soft hover:bg-brand-700; }
+  .btn-light { @apply btn bg-white text-ink-800 ring-1 ring-ink-100 hover:ring-ink-300; }
+  .btn-ghost { @apply btn text-ink-700 hover:bg-ink-100/60; }
+  .card { @apply rounded-2xl bg-white ring-1 ring-ink-100 shadow-soft; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-700; }
+  .input { @apply w-full rounded-xl border-0 bg-white px-4 py-3 text-sm text-ink-800 ring-1 ring-ink-100 placeholder:text-ink-300 focus:ring-2 focus:ring-brand-500; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.18em] text-brand-600; }
+}
