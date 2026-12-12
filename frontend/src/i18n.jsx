@@ -162,7 +162,11 @@ const DICTS = { fr, en };
 const Ctx = createContext(null);
 
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('colis19.lang') || 'fr');
+  // ?lang=en or ?lang=fr in a link wins, then the visitor's last choice, then French.
+  const [lang, setLang] = useState(() => {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    return q === 'en' || q === 'fr' ? q : localStorage.getItem('colis19.lang') || 'fr';
+  });
   useEffect(() => { localStorage.setItem('colis19.lang', lang); document.documentElement.lang = lang; }, [lang]);
   const dict = DICTS[lang];
   const t = (path, vars) => {
